@@ -1,68 +1,89 @@
-# 两个来源的交叉核对 / Cross-check between the two sources
+# Cross-check between the two sources
 
-把 PDF（2016 年版全球 Pin-on 挖斗尺寸表）与《常用挖斗数据 2026-11-12》里同名机型逐条比对。
-判定标准：销轴直径、销轴中心距、斗耳间距三项，差值 ≤ 3 mm 视为一致（来源四舍五入/测量误差）。
+Every machine model that appears in both the 2016 PDF mounting table and the shop's own
+common-bucket workbook dated 2026-11-12 is compared field by field.
 
-| 项目 | 数量 |
+Tolerance: pin diameter, pin centres and ear opening are treated as agreeing when they differ
+by 3 mm or less (rounding and measuring tolerance between the two sources).
+
+| Item | Count |
 |---|---|
-| PDF 机型行 | 1554 |
-| 常用机型行（清洗去重后） | 101 |
-| 两表都能对上的机型 | 48 |
-| 三项一致（±3 mm） | 35 |
-| 已由店主确认、以确认值为准 | 2 |
-| 仍有超差、待确认 | 11 |
+| Rows in the PDF table | 1554 |
+| Rows in the shop list (after cleaning and de-duplication) | 101 |
+| Models found in both sources | 48 |
+| Agree within 3 mm | 35 |
+| Owner-confirmed, confirming value wins | 2 |
+| Still out of tolerance, needs checking | 11 |
 
-## 已确认机型（以本表为准）
+## Confirmed by the owner
 
-| 厂商 | 型号 | 最终值（Pin Ø / C-C / B-B F） | PDF 原值 | 处理 |
+These values were checked against real machines by the shop owner and override both sources.
+The superseded figures are kept in the repo for traceability but must not be used.
+
+| Make | Model | Final value (Pin Ø / C-C / B-B F) | PDF value | Note |
 |---|---|---|---|---|
-| Komatsu | PC20 | 30 / 200 / 130 | 35 / 180 / 145（p17） | 店主 2026-12-02 确认，覆盖两侧原值 |
-| Sumitomo | SH120 | 65 / 375 / 255 | 65 / 385 / 255（p26） | 店主 2026-12-02 确认，覆盖两侧原值 |
+| Komatsu | PC20 | 30 / 200 / 130 mm | 35 / 180 / 145 mm (p17) | Owner-confirmed 2026-12-02 |
+| Sumitomo | SH120 | 65 / 375 / 255 mm | 65 / 385 / 255 mm (p26) | Owner-confirmed 2026-12-02 |
 
-> **SH120 补充说明**：PDF 原表里 SH120、SH120-2、SH120CT-2 都记 385 mm，只有 **SH120-3 记 355 mm**。
-> 旧「常用挖斗数据」给 SH120 记的 355 mm 很可能来自 SH120-3。店主确认的 SH120 实机为 **375 mm**，
-> 因此本仓库：SH120 = 375，PDF 那几条 385 在 `pin-settings-master.csv` 里标为 `superseded-by-owner`。
-> 若确实要做 SH120-3，按 PDF 的 355 mm，别混用。
+> **Sumitomo SH120** — the PDF lists SH120, SH120-2 and SH120CT-2 at 385 mm, and SH120-3 at
+> 355 mm. The 355 mm in the old shop list most likely came from SH120-3. The owner measured
+> the SH120 at **375 mm**, so SH120 = 375 mm here and the PDF 385 mm rows are tagged
+> `superseded-by-owner` in `pin-settings-master.csv`. For a real SH120-3, use the PDF 355 mm.
+>
+> **Komatsu PC20** — the PDF lists PC 20 and PC 20-6 at 35 / 180 / 145 mm; the 30 mm pin and
+> 200 mm centres in the shop list match the PC 20MRX rows (which the PDF gives 125 mm ears,
+> 5 mm narrower). The owner confirmed **30 / 200 / 130 mm**, which is what this repo uses.
 
-## 仍需人工确认的机型
+## Needs checking on the machine
 
-PDF 列 = 2016 表值，常用机型列 = 你们表格里记的值；`PDF 页` 指可回原件核对的页码。
+`PDF` is the 2016 table, `Shop list` is what the shop's own spreadsheet records.
+`PDF page` lets you go back to the original document.
 
-| 厂商 | 型号 | 项目 | PDF 值 (mm) | 常用表值 (mm) | 差 (mm) | PDF 页 |
+| Make | Model | Field | PDF (mm) | Shop list (mm) | Diff (mm) | PDF page |
 |---|---|---|---|---|---|---|
-| Caterpillar | CAT308 | 销轴直径 Pin Ø | 45 | 50 | +5 | p3 |
-| Caterpillar |  | 斗耳间距 B-B F | 186 | 201 | +15 | p3 |
-| Caterpillar | CAT320 | 销轴中心距 C-C | 445 | 440 | -5 | p3 |
-| Caterpillar |  | 斗耳间距 B-B F | 311 | 325 | +14 | p3 |
-| Hyundai | R55-7 | 斗耳间距 B-B F | 167 | 163 | -4 | p11 |
-| Hitachi | EX60 | 销轴中心距 C-C | 310 | 303 | -7 | p9 |
-| Hitachi |  | 斗耳间距 B-B F | 180 | 185 | +5 | p9 |
-| Komatsu | PC40 | 销轴中心距 C-C | 240 | 226 | -14 | p17 |
-| Komatsu | PC60 | 销轴中心距 C-C | 312 | 303 | -9 | p18 |
-| Komatsu | PC120 | 销轴中心距 C-C | 374 | 370 | -4 | p18 |
-| Kobelco | SK60 | 销轴中心距 C-C | 290 | 285 | -5 | p15 |
-| Kobelco | SK200 | 斗耳间距 B-B F | 327 | 320 | -7 | p16 |
-| Yanmar | B7 | 销轴中心距 C-C | 105 | 110 | +5 | p31 |
-| Yanmar | B27 | 斗耳间距 B-B F | 141 | 145 | +4 | p31 |
+| Caterpillar | CAT308 | Pin diameter (Pin Ø) | 45 | 50 | +5 | p3 |
+| Caterpillar |  | Ear opening (B-B F) | 186 | 201 | +15 | p3 |
+| Caterpillar | CAT320 | Pin centres (C-C) | 445 | 440 | -5 | p3 |
+| Caterpillar |  | Ear opening (B-B F) | 311 | 325 | +14 | p3 |
+| Hyundai | R55-7 | Ear opening (B-B F) | 167 | 163 | -4 | p11 |
+| Hitachi | EX60 | Pin centres (C-C) | 310 | 303 | -7 | p9 |
+| Hitachi |  | Ear opening (B-B F) | 180 | 185 | +5 | p9 |
+| Komatsu | PC40 | Pin centres (C-C) | 240 | 226 | -14 | p17 |
+| Komatsu | PC60 | Pin centres (C-C) | 312 | 303 | -9 | p18 |
+| Komatsu | PC120 | Pin centres (C-C) | 374 | 370 | -4 | p18 |
+| Kobelco | SK60 | Pin centres (C-C) | 290 | 285 | -5 | p15 |
+| Kobelco | SK200 | Ear opening (B-B F) | 327 | 320 | -7 | p16 |
+| Yanmar | B7 | Pin centres (C-C) | 105 | 110 | +5 | p31 |
+| Yanmar | B27 | Ear opening (B-B F) | 141 | 145 | +4 | p31 |
 
-多数差异在 5–15 mm，可能是同一机型不同代次/不同连杆（linkage），也可能是某一侧录错。
-**这些机型下单前必须按实机复测，不要直接沿用任意一侧的数字。**
+Most gaps are 4-15 mm and may come from different machine generations or different linkage
+set-ups, or from a transcription error on one side. **Measure the machine before ordering;**
+do not take either figure on trust for these models.
 
-## 常用机型表内部的矛盾
+## Conflicts inside the shop list itself
 
-同一份 xlsx 内部就有冲突，已在 `nz-common-buckets.csv` 的 `note` 列标注：
+The workbook disagrees with itself in a few places. These are flagged in the `note` column of
+`nz-common-buckets.csv`:
 
-1. **Nante NT18D** — 「挖斗」表 r40 记中心距 120 mm，r179 记 118 mm；`Sheet1` 也记 118 mm。取 118 mm，120 mm 存疑。
-2. **Kubota U35** — 「挖斗」表 r50 记中心距 171 mm / 斗耳 135 mm；`Sheet1` 记 186 mm / 136 mm。差 15 mm，未定论。
-3. **JCB 8018CTS** — 源表斗耳间距写成 `95-07`，按 95 mm 取，`07` 疑为误录。
+1. **Nante NT18D** — sheet `Bucket` (first sheet) row 40 records 120 mm centres, row 179 records
+   sheet `Sheet1` also records 118 mm. 118 mm is kept; 120 mm is doubtful.
+2. **Kubota U35** — sheet `Bucket` (first sheet) row 50 records 171 mm centres / 135 mm ears, sheet `Sheet1`
+   records 186 mm / 136 mm. A 15 mm gap, unresolved.
+3. **JCB 8018CTS** — the source writes the ear opening as `95-07`; 95 mm is used and the `07`
+   looks like a typo.
 
-## 只有型号、没有参数的
+## Models with no dimensions at all
 
-`nz-common-buckets.csv` 中共 7 行（Hitachi EX200、IHI 11G、IHI 30G、Kubota KX030 3 ton、Kubota KX161 5ton、Kubota KH60、ZoomLion ZE27GU）——需要补测或查原厂样本。
+7 rows in `nz-common-buckets.csv` carry a model name only (Hitachi EX200, IHI 11G, IHI 30G, Kubota KX030 3 ton, Kubota KX161 5ton, Kubota KH60, ZoomLion ZE27GU). They need measuring or a
+manufacturer specification sheet before they can be used.
 
-## PDF 源本身的已知问题（保留原样，未擅自修改）
+## Known issues in the PDF source (kept as-is, not edited)
 
-- 部分行只有半截数据（如 Caterpillar 305CR 的第二条只有宽度和中心距，无销轴直径），共 77 行缺 Pin R 直径。
-- 厂商名有拼写错误：`Takecuhi`（应为 Takeuchi）、`IHI (Cheiftain)`；模型名大小写/空格不统一（`CX 47` 与 `CX47` 并存）。
-- 同一厂商+型号存在多条记录（168 组、350 行），多为不同连杆/不同代次（如 `320 w/ B Link`、`320 w/ C Link`），未合并。
-- 修订日期 2016-03-16，之后的新机型不在其中。
+- Some rows are only half filled in (for example the second Caterpillar 305CR row has widths and
+  centres but no pin diameter): 77 of 1554 rows have no Pin R diameter.
+- Manufacturer names contain typos (`Takecuhi` for Takeuchi, `IHI (Cheiftain)`), and model
+  names are inconsistent about spaces and capitals (`CX 47` and `CX47` both occur).
+- The same make and model can appear several times (168 groups, 350 rows) because the table
+  lists different linkages and generations separately (`320 w/ B Link`, `320 w/ C Link`).
+  These have deliberately not been merged.
+- The table was last revised on 2016-03-16, so machines released after that are not covered.

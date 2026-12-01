@@ -17,29 +17,29 @@ Hitachi,EX25,35.0,185.0,140.0,r22,
 Hitachi,EX30,40.0,185.0,141.0,r23,
 Hitachi,EX60,45.0,303.0,185.0,r24,
 Hitachi,EX120,65.0,362.0,265.0,r25,
-Hitachi,EX200,,,,r26,源表只有型号、无参数
+Hitachi,EX200,,,,r26,"model listed only, no dimensions in source"
 IHI,07FG,25.0,107.0,96.0,r27,
-IHI,11G,,,,r28,源表参数不全
+IHI,11G,,,,r28,incomplete dimensions in source
 IHI,18J,30.0,110.0,106.0,r29,
 IHI,30NX,35.0,187.0,123.0,r30,
-IHI,30G,,,,r31,源表参数不全
-JCB,8018CTS,25.0,90.0,95.0,r33,源表 link width 写作 95-07，按 95 取
+IHI,30G,,,,r31,incomplete dimensions in source
+JCB,8018CTS,25.0,90.0,95.0,r33,source writes link width as 95-07; taken as 95
 Nante,NT10,25.0,85.0,92.0,"r38,r177",
-Nante,NT18D,30.0,118.0,120.0,"r40,r179","源表两处记录不同（(30.0, 120.0, 120.0) / (30.0, 118.0, 120.0)），保留 (30.0, 118.0, 120.0)"
+Nante,NT18D,30.0,118.0,120.0,"r40,r179","two source entries differ ((30.0, 120.0, 120.0) / (30.0, 118.0, 120.0)); kept (30.0, 118.0, 120.0)"
 Hyundai,R55,45.0,230.0,167.0,r42,
 Kubota,U17,25.0,90.0,96.0,r44,
 Kubota,KX018,30.0,85.0,96.0,r45,
-Kubota,KX030 3 ton,,,,r46,源表参数不全
-Kubota,KX161 5ton,45.0,,145.0,r47,源表参数不全
+Kubota,KX030 3 ton,,,,r46,incomplete dimensions in source
+Kubota,KX161 5ton,45.0,,145.0,r47,incomplete dimensions in source
 Kubota,U20,30.0,132.0,110.0,r48,
 Kubota,U25,30.0,140.0,112.0,r49,
 Kubota,U35,40.0,171.0,135.0,r50,
-Kubota,KH60,,,,r52,源表参数不全
+Kubota,KH60,,,,r52,incomplete dimensions in source
 Kubota,KH61,35.0,130.0,135.0,r53,
 Kubota,U55,45.0,240.0,165.0,r54,
 Komatsu,PC03,25.0,100.0,97.0,r62,
 Komatsu,PC05,30.0,123.0,123.0,r63,
-Komatsu,PC20,30.0,200.0,130.0,r64,老板 2026-12-02 确认：pin 30 / 中心距 200 / 斗耳 130；PDF 记 35 / 180 / 145，已作废
+Komatsu,PC20,30.0,200.0,130.0,r64,Owner-confirmed 2026-12-02: pin 30 / centres 200 / ears 130. PDF had 35 / 180 / 145 - superseded.
 Komatsu,PC27,35.0,200.0,138.0,r65,
 Komatsu,PC30,35.0,190.0,145.0,r66,
 Komatsu,PC40,45.0,226.0,172.0,r67,
@@ -48,7 +48,7 @@ Komatsu,PC60,50.0,303.0,202.0,r69,
 Komatsu,PC120,60.0,370.0,262.0,r70,
 Komatsu,PC200,80.0,458.0,326.0,r71,
 Komatsu,PC300,90.0,512.0,345.0,r72,
-Sumitomo,SH120,65.0,375.0,255.0,r74,老板 2026-12-02 确认：pin 65 / 中心距 375 / 斗耳 255；PDF 记 385、旧表记 355，均已作废
+Sumitomo,SH120,65.0,375.0,255.0,r74,"Owner-confirmed 2026-12-02: pin 65 / centres 375 / ears 255. PDF had 385, old sheet had 355 - both superseded."
 Sumitomo,SH200,80.0,440.0,307.0,r75,
 Kobelco,SK09,25.0,100.0,109.0,r77,
 Kobelco,SK15,30.0,121.0,106.0,r78,
@@ -98,5 +98,5 @@ XCMG,XE35U,35.0,195.0,145.0,r148,
 Nuoman,3.5 t,30.0,135.0,106.0,"r160,r161,r162,r163",
 Nuoman,2.5 t,30.0,100.0,98.0,"r166,r167,r168,r169",
 Hightop,HT10/ HT20,25.0,85.0,92.0,"r172,r173,r174",
-ZoomLion,ZE27GU,,,,r184,源表只有型号、无参数
+ZoomLion,ZE27GU,,,,r184,"model listed only, no dimensions in source"
 ZoomLion,ZE145GU,65.0,400.0,271.0,r186,

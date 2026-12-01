@@ -1,99 +1,113 @@
-# Pin-on 挖斗安装尺寸 / Pin-on Bucket Mounting Dimensions
+# Pin-on Bucket Mounting Dimensions
 
-挖斗挂到斗杆（stick）和小臂连杆（link）上的四个关键尺寸，以及斗耳宽度和铲斗宽度。
-All values in **mm** unless the column name ends with `_in`.
+The four dimensions that decide whether a bucket fits the stick and the link of an excavator,
+plus the ear openings and bucket widths. **All values are millimetres** unless the column name
+ends in `_in`.
 
-## 先看懂这张图 / How the dimensions are named
+## What the dimensions mean
 
 ```
-        斗杆 stick                    连杆 link
-           │                            │
-      Pin R ●                          ● Pin F
-           │                            │
-     ┌─────┴────────────────────────────┴─────┐
-     │   B-B R                     B-B F      │   ← 斗耳间距（内宽）
-     │◄───────►                   ◄──────►    │
-     │                                        │
-     └─────────────────── C-C ────────────────┘   ← 两销轴中心距
+        stick side                  link side
+             │                          │
+        Pin R ●                        ● Pin F
+             │                          │
+       ┌─────┴──────────────────────────┴─────┐
+       │   B-B R                   B-B F      │   ear opening (inside width)
+       │◄───────►                 ◄──────►    │
+       │                                      │
+       └────────────────── C-C ───────────────┘   pin centre to pin centre
 ```
 
-- **Pin R**：斗杆侧销轴直径 / stick-side pin diameter
-- **Pin F**：连杆侧销轴直径 / link-side pin diameter
-- **B-B R**：斗杆侧两耳板内宽 / bucket ear opening, stick side
-- **B-B F**：连杆侧两耳板内宽（"斗耳间距"）/ bucket ear opening, link side
-- **C-C**：两销轴中心距 / pin centre to pin centre
-- **Stick Width / Link Width**：斗杆、连杆本身的宽度；原表并不每行都填
+- **Pin R** — pin diameter on the stick side
+- **Pin F** — pin diameter on the link side
+- **B-B R** — inside width between the bucket ears, stick side
+- **B-B F** — inside width between the bucket ears, link side (the "ear opening")
+- **C-C** — distance between the two pin centres
+- **Stick Width / Link Width** — width of the stick and of the link themselves; the source table
+  only fills these in for some rows
 
-> 买销轴看 `pin_r_mm`；做斗耳看 `bb_f_mm` 和 `cc_mm`。三个必须一起对，只对一个装不上。
-> Pin diameter buys the pin; B-B F and C-C cut the ears. All three must match together.
+Buying a pin starts from `pin_r_mm`. Cutting new ears needs `bb_f_mm` and `cc_mm` as well.
+All three have to match together — matching only one will not fit.
 
-## 文件 / Files
+## Files
 
-| 文件 | 行数 | 说明 |
+| File | Rows | Contents |
 |---|---|---|
-| `pin-on-bucket-dimensions.csv` | 1,554 | PDF 原表全量，19 列含英寸换算值与 PDF 页码 |
-| `nz-common-buckets.csv` | 101 | 《常用挖斗数据 2026-11-12》清洗结果，一行一台机型 |
-| `pin-settings-master.csv` | 1,655 | 上面两份合并成一张表，`source` 列区分出处 |
-| `cross-check.md` | — | 两个来源重叠机型的逐条比对与差异清单 |
+| `pin-on-bucket-dimensions.csv` | 1,554 | Full PDF table, 19 columns including the original inch conversions and the PDF page number |
+| `nz-common-buckets.csv` | 101 | The shop's commonly quoted machines, cleaned to one row per machine |
+| `pin-settings-master.csv` | 1,655 | Both of the above in one table, with a `source` column |
+| `cross-check.md` | — | Field-by-field comparison of the models both sources cover, including every difference |
 
-## 字段 / Columns
+## Columns
 
-### `pin-on-bucket-dimensions.csv`（PDF 原表）
+### `pin-on-bucket-dimensions.csv` (from the PDF)
 
-| 列 | 中文 | 说明 |
+| Column | Meaning | Notes |
 |---|---|---|
-| `manufacturer` | 厂商 | 保留原表写法，含拼写错误（如 `Takecuhi`） |
-| `model` | 型号 | 原表写法，可能含 `w/ B Link` 等连杆说明 |
-| `bucket_family` | 斗型族 | 原表的 Bucket Family 列，多数为空 |
-| `pin_r_mm` / `pin_r_in` | 斗杆侧销轴直径 | 原表的源数据为粗体、换算值为常规字重 |
-| `stick_width_mm` / `_in` | 斗杆宽度 | 仅约 20% 的行有值 |
-| `bb_r_mm` / `_in` | 斗杆侧斗耳内宽 | |
-| `pin_f_mm` / `pin_f_in` | 连杆侧销轴直径 | |
-| `link_width_mm` / `_in` | 连杆宽度 | 仅约 20% 的行有值 |
-| `bb_f_mm` / `_in` | 连杆侧斗耳内宽 | 即"斗耳间距" |
-| `cc_mm` / `_in` | 销轴中心距 | 少数行为 `485/512`、`370 top hole` 等两值/注释写法，原样保留 |
-| `tip_radius_mm` / `_in` | 斗尖回转半径 | 仅 9% 的行有值 |
-| `page` | PDF 页码 | 可回原件核对 |
+| `manufacturer` | Manufacturer | Original spelling, typos included (`Takecuhi`) |
+| `model` | Model | Original spelling; may contain linkage notes such as `w/ B Link` |
+| `bucket_family` | Bucket family | The PDF's Bucket Family column; usually blank |
+| `pin_r_mm` / `pin_r_in` | Stick-side pin diameter | Bold figures in the source are the measured values, the rest are conversions |
+| `stick_width_mm` / `_in` | Stick width | Filled for roughly 20% of rows |
+| `bb_r_mm` / `_in` | Stick-side ear opening | |
+| `pin_f_mm` / `pin_f_in` | Link-side pin diameter | |
+| `link_width_mm` / `_in` | Link width | Filled for roughly 20% of rows |
+| `bb_f_mm` / `_in` | Link-side ear opening | The "ear opening" used when cutting bucket ears |
+| `cc_mm` / `_in` | Pin centres | A few rows hold two values or a note (`485/512`, `370 top hole`); kept verbatim |
+| `tip_radius_mm` / `_in` | Bucket tip radius | Filled for roughly 9% of rows |
+| `page` | PDF page | For going back to the original document |
 
-### `nz-common-buckets.csv`（常用机型）
+### `nz-common-buckets.csv` (shop list)
 
-| 列 | 中文 | 说明 |
+| Column | Meaning | Notes |
 |---|---|---|
-| `manufacturer` | 厂商 | **按型号重新判定过**。原表把 `PCxx`（小松）归在 Kubota 组、`SKxx`（神钢）归在 Sumitomo 组，已纠正 |
-| `model` | 型号 | 去掉厂商前缀与 `or similar` 等修饰 |
-| `pin_mm` | 销轴直径 | 对应 PDF 的 `pin_r_mm` |
-| `pin_centers_mm` | 销轴中心距 | 对应 PDF 的 `cc_mm` |
-| `link_width_mm` | 斗耳间距 | 对应 PDF 的 `bb_f_mm`（**不是** PDF 的 `link_width_mm`） |
-| `source_row` | 原表行号 | 指 xlsx「挖斗」表行号，可回溯 |
-| `note` | 备注 | 参数不全、源表前后矛盾等 |
+| `manufacturer` | Manufacturer | **Reassigned from the model name.** The source grouped `PCxx` (Komatsu) under Kubota and `SKxx` (Kobelco) under Sumitomo; corrected here |
+| `model` | Model | Manufacturer prefix and qualifiers such as `or similar` removed |
+| `pin_mm` | Pin diameter | Same meaning as `pin_r_mm` in the PDF table |
+| `pin_centers_mm` | Pin centres | Same meaning as `cc_mm` |
+| `link_width_mm` | Ear opening | Same meaning as `bb_f_mm` — **not** the PDF's `link_width_mm` column |
+| `source_row` | Source row | Row number in the workbook's first sheet, for tracing |
+| `note` | Note | Missing dimensions, contradictions inside the source, owner confirmations |
 
-### `pin-settings-master.csv`（合并表）
+### `pin-settings-master.csv` (combined)
 
-列名统一为 PDF 的口径，`source` 为 `pdf-2016` 或 `nz-list-2026-11`，
-`cross_check` 为 `match` / `conflict` / `match+multi` / 空。
-按 `manufacturer` + `model` 排序，两家来源的同一机型会相邻出现。
+Column names follow the PDF's terminology. `source` is `pdf-2016` or `nz-list-2026-11`.
 
-**注意**：合并表是"并排"，不是"取其一"。出现 `conflict` 时两个值都在，取舍写在 `cross-check.md`。
+`cross_check` values:
 
-## 数据质量 / Data quality
+| Value | Meaning |
+|---|---|
+| `match` | Both sources agree within 3 mm |
+| `conflict` | Both sources disagree by more than 3 mm; still needs checking on the machine |
+| `match+multi` | Agrees, but several PDF rows exist for the same model |
+| `owner-confirmed` | Measured and confirmed by the owner; this is the value to use |
+| `superseded-by-owner` | PDF figure replaced by an owner-confirmed value; do not use |
+| *(empty)* | Only one source covers the model |
 
-- PDF 1,554 行中 1,477 行（95%）有销轴直径；其余 77 行原件本身就缺，未补。
-- 「挖斗」表 101 行中 94 行三个关键尺寸齐全；7 行只有型号没数据。
-- 两边都能对上的 48 个机型里，35 个三项一致（±3 mm），**13 个存在超差**——全部列在 `cross-check.md`，
-  其中最大差异是 Sumitomo SH120 中心距（PDF 385 / 常用表 355，差 30 mm）。
-- 常用表内部也有矛盾（Nante NT18D 的 120 与 118、Kubota U35 的 171 与 186），已在 `note` 列标注，
-  并用 `Sheet1` 作第三方佐证保留其一。
+Rows are sorted by manufacturer and model, so the two sources sit next to each other for the
+same machine. The combined table lists sources **side by side**; it does not pick a winner.
+Where a `conflict` exists, both values are present and the resolution is recorded in
+`cross-check.md`.
 
-## 怎么用 / Quick use
+## Data quality
+
+- 1,477 of the 1,554 PDF rows (95%) carry a pin diameter; the remaining 77 are incomplete in the
+  original document and were not invented.
+- 94 of the 101 shop-list rows have all three key dimensions; the other 7 have a model name only.
+- Of the 48 models covered by both sources, 35 agree within 3 mm and 2 have been confirmed by the
+  owner. The remaining 11 are out of tolerance and listed in `cross-check.md`.
+- The shop workbook also contradicts itself in three places (Nante NT18D, Kubota U35, JCB
+  8018CTS). Each is flagged in the `note` column together with the value that was kept.
+
+## Quick use
 
 ```python
 import pandas as pd
 df = pd.read_csv("pin-setting/pin-settings-master.csv")
+
+# every recorded variant of one model
 df[(df.model.str.contains("PC60", case=False)) & (df.source == "pdf-2016")]
-```
 
-按尺寸反查机型（客户拿销轴来配）：
-
-```python
+# reverse lookup: which machines take a 45 mm pin with 300-310 mm centres
 df[(df.pin_r_mm == 45) & (df.cc_mm.between(300, 310))]
 ```
