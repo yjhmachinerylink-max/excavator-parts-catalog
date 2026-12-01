@@ -13,6 +13,7 @@ document has been confirmed — no guessed data.
 | Folder | Contents | Rows | Status |
 |---|---|---|---|
 | [`pin-setting/`](pin-setting/) | Pin-on bucket mounting dimensions: pin diameters, pin centres, ear openings, bucket widths | 1,655 | Complete (2026-12-02) |
+| [`track-roller/`](track-roller/) | Track roller (bottom roller) fitment and dimensions, single/double flange, with a dimension drawing and a shop link for every size | 74 | Complete (2026-12-02) |
 
 Planned: bucket capacity and weight, bucket teeth and adapters, bushing and seal kits,
 hydraulic hose and fittings.
@@ -23,6 +24,7 @@ hydraulic hose and fittings.
 |---|---|---|
 | `EXCAVATOR Pin-on Bucket Mounting Dimensions & Diagram.pdf` | Worldwide pin-on bucket mounting table, 33 pages, 55 manufacturers | 2016-03-16 |
 | Shop bucket workbook (2026-11-12) | The company's own list of commonly quoted machines: pin diameter, pin centres, ear opening | 2026-11-12 |
+| Track roller buying guide (shop page) | Fitment and dimension chart for 74 track roller sizes, plus one product photo per SKU | 2026-12-02 |
 
 The two sources overlap. Where they do, both values are kept and the differences are listed in
 [`pin-setting/cross-check.md`](pin-setting/cross-check.md). Nothing was silently discarded:
