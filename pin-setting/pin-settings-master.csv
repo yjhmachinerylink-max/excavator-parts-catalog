@@ -1328,9 +1328,9 @@ Sumitomo,SH100,,65,65,,255,,255,385,,pdf-2016,p26,
 Sumitomo,SH100,,65,65,,255,,255,385,,pdf-2016,p26,
 Sumitomo,SH100-2,,65,65,,255,,255,385,,pdf-2016,p26,
 Sumitomo,SH100CT-2,,65,65,,255,,255,385,,pdf-2016,p26,
-Sumitomo,SH120,,65,65,,255,,255,385,,pdf-2016,p26,
-Sumitomo,SH120,,65,65,,255,,255,385,,pdf-2016,p26,
-Sumitomo,SH120,,65.0,,,,,255.0,355.0,,nz-list-2026-11,p26,conflict+multi
+Sumitomo,SH120,,65,65,,255,,255,385,,pdf-2016,p26,superseded-by-owner
+Sumitomo,SH120,,65,65,,255,,255,385,,pdf-2016,p26,superseded-by-owner
+Sumitomo,SH120,,65.0,,,,,255.0,375.0,,nz-list-2026-11,p26,owner-confirmed+multi
 Sumitomo,SH120-2,,65,65,,255,,255,385,,pdf-2016,p26,
 Sumitomo,SH120-3,,65,65,,255,,255,355,,pdf-2016,p26,
 Sumitomo,SH120CT-2,,65,65,,255,,255,385,,pdf-2016,p26,
