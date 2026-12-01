@@ -29,6 +29,17 @@ The two sources overlap. Where they do, both values are kept and the differences
 values measured and confirmed by the owner are marked as such, and superseded figures stay in
 the data with an explicit tag.
 
+## Contact and corrections
+
+Maintained by **YJH Machinery Link Ltd** (trading as Digger Parts Direct), New Zealand.
+
+- Email: **YjhmachineryLink@gmail.com**
+- Website: **https://diggerpartsdirect.co.nz**
+
+Email is the fastest way to reach us. If a dimension is wrong, or you have data for a machine
+that is missing here, send the make, model and the values you measured — corrections get folded
+into the next revision and the old figure is kept with a note so the change stays traceable.
+
 ## Conventions
 
 - **All dimensions in millimetres (mm).** Inch values from the original PDF are kept in the
